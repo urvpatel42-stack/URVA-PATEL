@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Urva Patel — 1st-Year AIML Undergraduate Portfolio. Exploring AI & Machine Learning, Python, Data Science, and foundational ML projects."
+  />
+  <title>Urva Patel | AI &amp; Machine Learning Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background 94-frame scroll-based animation + dark vignette scrim -->
+  <canvas id="scroll-frames-canvas" class="scroll-frames-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-backdrop-scrim" aria-hidden="true"></div>
+
+  <!-- Subtle 3D glowing orb cursor (mouse-only, hides native pointer when active) -->
+  <div class="cursor-orb" id="cursor-orb" aria-hidden="true">
+    <span class="cursor-orb-halo"></span>
+    <span class="cursor-orb-core"></span>
+  </div>
+
+  <a class="skip-link" href="#hero">Skip to main content</a>
+
+  <!-- =========================================================
+       FLOATING UPPER BAR (Brand wordmark + frosted glass pill nav)
+       Update nav links below if you add or rename sections.
+       ========================================================= -->
+  <header class="top-bar" id="top">
+    <div class="container top-bar-inner">
+      <!-- UPDATE: Replace with your preferred brand text or initials -->
+      <a href="#top" class="top-brand">URVA PATEL</a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#hero" class="is-active" data-nav-link="hero">Home</a>
+        <a href="#about" data-nav-link="about">About</a>
+        <a href="#skills" data-nav-link="skills">Skills</a>
+        <a href="#projects" data-nav-link="projects">Projects</a>
+        <a href="#roadmap" data-nav-link="roadmap">Roadmap</a>
+        <a href="#achievements" data-nav-link="achievements">Achievements</a>
+        <a href="#contact" data-nav-link="contact">Contact</a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- =========================================================
+         SECTION A: HERO
+         UPDATE: Edit your name, college, headline, or resume link below.
+         ========================================================= -->
+    <section class="section hero-section" id="hero">
+      <div class="container hero-wrap">
+        <div class="hero-backdrop-word" aria-hidden="true">URVA PATEL</div>
+
+        <div class="hero-grid">
+          <div class="hero-copy-card reveal">
+            <span class="eyebrow-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              UIT, Karnavati University · B.Tech CSE (AI &amp; ML)
+            </span>
+
+            <h1 class="hero-headline">
+              Hi, I’m <span class="accent-crimson">Urva Patel</span> — Exploring the Frontiers of AI &amp; Machine Learning.
+            </h1>
+
+            <p class="hero-subheadline">
+              1st-Year AIML Undergraduate | Python Enthusiast | Building Intelligent Solutions from First Principles.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore My Projects</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button type="button" class="btn btn-secondary" id="open-resume-btn">
+                Download Resume
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Element: Live Animated Terminal + Neural Network Canvas -->
+          <div class="hero-interactive-card reveal">
+            <div class="widget-tabs" role="tablist" aria-label="Interactive hero widget">
+              <button
+                type="button"
+                class="widget-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-hero-tab="terminal"
+              >
+                train_model.py
+              </button>
+              <button
+                type="button"
+                class="widget-tab"
+                role="tab"
+                aria-selected="false"
+                data-hero-tab="neural"
+              >
+                Neural Net
+              </button>
+              <span class="widget-status">LIVE</span>
+            </div>
+
+            <!-- Panel 1: Animated Code / Terminal -->
+            <div class="widget-panel" id="panel-terminal" role="tabpanel">
+              <pre class="code-terminal"><code id="animated-code"></code><span class="terminal-caret" aria-hidden="true">|</span></pre>
+              <div class="terminal-actions">
+                <button type="button" class="mini-btn" id="replay-terminal-btn">Replay Run</button>
+                <span class="terminal-hint">Python · Scikit-Learn · First Principles</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: Interactive Neural Network Canvas -->
+            <div class="widget-panel" id="panel-neural" role="tabpanel" hidden>
+              <canvas id="neural-canvas" width="440" height="240" aria-label="Interactive neural network visualization"></canvas>
+              <div class="terminal-actions">
+                <span class="terminal-hint">Move cursor over nodes to activate connections</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION B: ABOUT ME & ACADEMIC JOURNEY
+         UPDATE: Customize bio, schools, and stats with your latest numbers.
+         ========================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 · ABOUT ME &amp; ACADEMIC JOURNEY</span>
+          <h2 class="section-title">From First Principles to Intelligent Systems</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="glass-card reveal">
+            <h3>Bio &amp; Current Focus</h3>
+            <p>
+              A passionate first-year AIML student at
+              <strong>Unitedworld Institute of Technology (UIT), Karnavati University</strong>
+              focused on mastering mathematics (Linear Algebra, Calculus, Probability),
+              data structures, and foundational machine learning algorithms. Driven by
+              curiosity about how machines learn, reason, and solve real-world problems.
+            </p>
+            <p class="mt-sm">
+              <strong>Current Focus:</strong> Transitioning from basic programming to
+              building foundational software and ML models.
+            </p>
+          </div>
+
+          <!-- Quick Stats Grid (UPDATE numbers as you progress) -->
+          <div class="stats-grid">
+            <article class="stat-card glass-card reveal">
+              <span class="stat-value">2026–2030</span>
+              <span class="stat-desc">B.Tech in CSE (AI &amp; ML)</span>
+            </article>
+            <article class="stat-card glass-card reveal">
+              <span class="stat-value">5+</span>
+              <span class="stat-desc">Foundational Projects Built</span>
+            </article>
+            <article class="stat-card glass-card reveal">
+              <span class="stat-value">65+</span>
+              <span class="stat-desc">Coding Problems Solved</span>
+            </article>
+            <article class="stat-card glass-card reveal">
+              <span class="stat-value">3</span>
+              <span class="stat-desc">Verified Certificates Earned</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Big Horizontal ("Sleeping Line") Academic Background Frame -->
+        <div class="academics-frame reveal" aria-label="Academic timeline">
+          <div class="academics-frame-head">
+            <div>
+              <span class="sub-label">ACADEMIC TIMELINE</span>
+              <h3 class="academics-heading">Education &amp; Schooling Journey</h3>
+            </div>
+            <span class="academics-range">Grades 1 &rarr; B.Tech AIML (2026–2030)</span>
+          </div>
+
+          <div class="academics-sleeping-line">
+            <!-- Stage 01: St. Anne's School -->
+            <article class="acad-card acad-violet">
+              <div class="acad-node-row">
+                <span class="acad-step">01</span>
+                <span class="acad-period">Grades 1 – 10</span>
+              </div>
+              <h4>St. Anne's School</h4>
+              <p class="acad-sub">Primary &amp; Secondary Education</p>
+              <p class="acad-desc">
+                Completed ten years of foundational schooling from Grade 1 through
+                Grade 10—building core strengths in mathematics, science fundamentals,
+                logical thinking, and consistent study habits.
+              </p>
+            </article>
+
+            <!-- Stage 02: Joyfull International School -->
+            <article class="acad-card acad-crimson">
+              <div class="acad-node-row">
+                <span class="acad-step">02</span>
+                <span class="acad-period">Grades 11 – 12</span>
+              </div>
+              <h4>Joyfull International School</h4>
+              <p class="acad-sub">Higher Secondary Education</p>
+              <p class="acad-desc">
+                Completed Grades 11 and 12 in senior secondary school, deepening
+                analytical problem-solving, quantitative reasoning, and early interest
+                in computer science and technology before entering engineering.
+              </p>
+            </article>
+
+            <!-- Stage 03: UIT, Karnavati University -->
+            <article class="acad-card acad-cyan">
+              <div class="acad-node-row">
+                <span class="acad-step">03</span>
+                <span class="acad-period">2026–2030 · Semester 1</span>
+              </div>
+              <h4>Unitedworld Institute of Technology (UIT), Karnavati University</h4>
+              <p class="acad-sub">B.Tech in CSE (AI &amp; ML) · AIML CSE</p>
+              <p class="acad-desc">
+                Currently pursuing my undergraduate degree in Computer Science and
+                Engineering with specialization in Artificial Intelligence &amp; Machine
+                Learning—studying Python, C, HTML, mathematics for AI, and foundational ML.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION C: TECHNICAL SKILLS MATRIX
+         UPDATE: Adjust proficiency tags and percentages honestly as you grow.
+         ========================================================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 · TECHNICAL SKILLS MATRIX</span>
+          <h2 class="section-title">Core Languages, ML Tooling &amp; Foundations</h2>
+        </div>
+
+        <div class="skills-matrix">
+          <!-- Category 1 -->
+          <article class="glass-card skill-cat-card reveal">
+            <div class="cat-head">
+              <h3>Programming Languages</h3>
+              <span class="prof-badge badge-crimson">Beginner</span>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-meter">
+                <div class="meter-label"><span>Python (Core, OOP)</span><span>55%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 55%"></div></div>
+              </div>
+              <div class="skill-meter">
+                <div class="meter-label"><span>C / C++</span><span>50%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 50%"></div></div>
+              </div>
+              <div class="skill-meter">
+                <div class="meter-label"><span>HTML5 / CSS3</span><span>55%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 55%"></div></div>
+              </div>
+              <div class="skill-meter">
+                <div class="meter-label"><span>SQL &amp; JavaScript (Basics)</span><span>35%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 35%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category 2 -->
+          <article class="glass-card skill-cat-card reveal">
+            <div class="cat-head">
+              <h3>AI/ML &amp; Data Science</h3>
+              <span class="prof-badge badge-cyan">Applied</span>
+            </div>
+            <ul class="tag-matrix">
+              <li>NumPy <span>Arrays &amp; Vectorization</span></li>
+              <li>Pandas <span>DataFrames &amp; Cleaning</span></li>
+              <li>Matplotlib <span>Data Visualization</span></li>
+              <li>Seaborn <span>Statistical Plots</span></li>
+              <li>Scikit-Learn <span>Regression &amp; Classification</span></li>
+              <li>Jupyter Notebooks <span>Experimentation</span></li>
+              <li>Google Colab <span>Cloud GPUs</span></li>
+            </ul>
+          </article>
+
+          <!-- Category 3 -->
+          <article class="glass-card skill-cat-card reveal">
+            <div class="cat-head">
+              <h3>Mathematics for AI</h3>
+              <span class="prof-badge badge-violet">Foundations</span>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-meter">
+                <div class="meter-label"><span>Linear Algebra</span><span>78%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 78%"></div></div>
+              </div>
+              <div class="skill-meter">
+                <div class="meter-label"><span>Differential Calculus</span><span>75%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 75%"></div></div>
+              </div>
+              <div class="skill-meter">
+                <div class="meter-label"><span>Statistics &amp; Probability</span><span>72%</span></div>
+                <div class="meter-track"><div class="meter-fill" style="width: 72%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Category 4 -->
+          <article class="glass-card skill-cat-card reveal">
+            <div class="cat-head">
+              <h3>Tools &amp; Platforms</h3>
+              <span class="prof-badge badge-emerald">Workflow</span>
+            </div>
+            <ul class="tag-matrix">
+              <li>Git <span>Version Control</span></li>
+              <li>GitHub <span>Collaboration</span></li>
+              <li>VS Code <span>IDE &amp; Extensions</span></li>
+              <li>Kaggle <span>Datasets &amp; Notebooks</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION D: FEATURED PROJECTS
+         UPDATE: Replace placeholder GitHub & Live Demo URLs with your real repo links.
+         ========================================================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 · FEATURED PROJECTS</span>
+          <h2 class="section-title">Beginner-to-Intermediate AIML Showcase</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card reveal">
+            <div class="project-head">
+              <span class="project-num">01</span>
+              <span class="project-tag">Regression Model</span>
+            </div>
+            <h3>Student Performance Predictor</h3>
+            <p class="problem-line">
+              <strong>Problem:</strong> Estimate exam readiness early from study habits and academic history.
+            </p>
+            <p class="project-desc">
+              Built a linear regression model using Scikit-Learn to predict student exam scores
+              based on study hours, attendance, and past grades. Includes exploratory data
+              analysis (EDA) visualizations.
+            </p>
+            <ul class="stack-pills">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>Scikit-Learn</li>
+              <li>Matplotlib</li>
+            </ul>
+            <div class="project-links">
+              <button type="button" class="btn-demo" data-demo-project="0">
+                Live Demo
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION E: LEARNING ROADMAP & CERTIFICATIONS
+         Includes your verified certificates + continuous growth roadmap.
+         ========================================================= -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 · LEARNING ROADMAP &amp; CERTIFICATIONS</span>
+          <h2 class="section-title">Structured Growth in AI &amp; Software Engineering</h2>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="glass-card roadmap-col reveal">
+            <span class="roadmap-badge badge-emerald">Completed</span>
+            <h3>Foundations &amp; Verified Courses</h3>
+            <ul class="roadmap-items">
+              <li>
+                <strong>Complete Guide to C Programming Foundations</strong>
+                <span>LinkedIn Learning · Nov 22, 2026 (5h 52m)</span>
+              </li>
+              <li>
+                <strong>Artificial Intelligence Foundations: Thinking Machines</strong>
+                <span>LinkedIn Learning · Nov 20, 2026 (1h 36m)</span>
+              </li>
+              <li>
+                <strong>AI Foundation Course</strong>
+                <span>AI Classroom (JioPC / Jio Institute) · ID: ShyG0WR7oSYg</span>
+              </li>
+              <li>
+                <strong>CS50’s Introduction to Programming with Python</strong>
+                <span>Core Python &amp; problem solving</span>
+              </li>
+              <li>
+                <strong>Kaggle Micro-Courses</strong>
+                <span>“Intro to Machine Learning” &amp; “Pandas”</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="glass-card roadmap-col reveal">
+            <span class="roadmap-badge badge-cyan">Currently Learning</span>
+            <h3>In Progress</h3>
+            <ul class="roadmap-items">
+              <li>
+                <strong>Andrew Ng’s Machine Learning Specialization</strong>
+                <span>Supervised learning, gradient descent &amp; model evaluation</span>
+              </li>
+              <li>
+                <strong>Data Structures &amp; Algorithms in C++</strong>
+                <span>Arrays, recursion, trees, graphs &amp; time complexity</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="glass-card roadmap-col reveal">
+            <span class="roadmap-badge badge-violet">Upcoming Goals · 2nd Year</span>
+            <h3>Next Milestones</h3>
+            <ul class="roadmap-items">
+              <li>
+                <strong>Deep Learning (PyTorch / TensorFlow)</strong>
+                <span>Neural architectures &amp; GPU training workflows</span>
+              </li>
+              <li>
+                <strong>Computer Vision</strong>
+                <span>CNNs, image classification &amp; object detection</span>
+              </li>
+              <li>
+                <strong>Open-Source Contributions</strong>
+                <span>Contributing fixes and docs to Python &amp; ML tooling</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION F: CLUBS & SIMPLE ACHIEVEMENTS
+         ========================================================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 · CLUBS &amp; ACHIEVEMENTS</span>
+          <h2 class="section-title">Milestones &amp; Learning Progress</h2>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="glass-card achievement-card reveal">
+            <span class="ach-index">01</span>
+            <h3>College AI / Robotics Club</h3>
+            <p>Active member participating in introductory AI discussions and peer learning sessions.</p>
+          </article>
+
+          <article class="glass-card achievement-card reveal">
+            <span class="ach-index">02</span>
+            <h3>Verified Course Certifications</h3>
+            <p>Completed C Programming Foundations and AI Foundations courses via LinkedIn Learning and AI Classroom (Jio Institute / JioPC).</p>
+          </article>
+
+          <article class="glass-card achievement-card reveal">
+            <span class="ach-index">03</span>
+            <h3>Consistent Coding Practice</h3>
+            <p>Solved 65+ foundational coding problems while building core skills in Python, C, and HTML.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION G: CONTACT & FOOTER
+         UPDATE: Paste your LinkedIn, Kaggle, and LeetCode profile URLs below.
+         ========================================================= -->
+    <footer class="section contact-footer" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Contact Form with Client-Side Validation -->
+          <div class="glass-card reveal">
+            <span class="section-kicker">06 · GET IN TOUCH</span>
+            <h2 class="section-title">Send a Message</h2>
+            <p class="contact-intro">
+              Open to ML study collaborations, student projects, and learning conversations.
+            </p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                />
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+                <span class="field-error" id="error-email" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me about your project, collaboration, or question..."
+                  required
+                ></textarea>
+                <span class="field-error" id="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Send Message &rarr;</button>
+                <a href="mailto:patelurv7979@gmail.com" class="btn btn-secondary">
+                  Direct Email
+                </a>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Social Links + Quick Info -->
+          <div class="glass-card contact-links-card reveal">
+            <h3>Connect &amp; Profiles</h3>
+            <p class="location-line">Based in Kalol, India · patelurv7979@gmail.com</p>
+
+            <ul class="social-grid">
+              <li>
+                <a
+                  href="https://github.com/urvpatel42-stack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>GitHub</strong>
+                  <span>github.com/urvpatel42-stack &rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/patel-urv-3b2057449/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/patel-urv-3b2057449 &rarr;</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:patelurv7979@gmail.com">
+                  <strong>Email</strong>
+                  <span>patelurv7979@gmail.com &rarr;</span>
+                </a>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="copy-btn copy-email-btn"
+              data-email="patelurv7979@gmail.com"
+            >
+              Copy Email Address
+            </button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            Designed &amp; Built by <strong>Urva Patel</strong> &bull; Driven by Curiosity &amp; Code. (&copy; <span id="current-year">2026</span>)
+          </p>
+          <a href="#top" class="back-top-link">Back to top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Resume Modal (opens when clicking "Download Resume") -->
+  <div class="modal-backdrop" id="resume-modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+    >
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">RESUME PREVIEW</span>
+          <h2 id="resume-modal-title">Urva Patel — 1st-Year AIML Undergraduate</h2>
+        </div>
+        <button type="button" class="modal-close" id="resume-modal-close" aria-label="Close resume modal">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Education:</strong> B.Tech in CSE (AI &amp; ML), Unitedworld Institute of Technology (UIT), Karnavati University (2026–2030) | Joyfull International School (Grades 11–12) | St. Anne's School (Grades 1–10)</p>
+        <p><strong>Skills:</strong> Python (Core, OOP), C/C++, SQL, HTML5/CSS3, JavaScript (Basics), NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn, Git, GitHub, Kaggle</p>
+        <p><strong>Projects:</strong> Student Performance Predictor</p>
+        <p><strong>Certifications:</strong> LinkedIn Learning C Programming Foundations, AI Foundations: Thinking Machines, Jio Institute AI Foundation Course, CS50 Python, Kaggle Intro to ML &amp; Pandas</p>
+        <p><strong>Contact:</strong> patelurv7979@gmail.com · Kalol, India · github.com/urvpatel42-stack</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="print-resume-btn">
+          Print / Save as PDF
+        </button>
+        <!-- UPDATE: If you add a resume.pdf file in this folder, swap the button above for:
+        <a href="resume.pdf" download class="btn btn-primary">Download PDF</a>
+        -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Project Demo Modal -->
+  <div class="modal-backdrop" id="demo-modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="demo-modal-title"
+    >
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker" id="demo-modal-tag">LIVE DEMO PREVIEW</span>
+          <h2 id="demo-modal-title">Project Demo</h2>
+        </div>
+        <button type="button" class="modal-close" id="demo-modal-close" aria-label="Close demo modal">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body" id="demo-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
